@@ -1,0 +1,15 @@
+# build output
+build/
+*.apk
+*.aab
+# signing keys
+*.jks
+*.keystore
+tools/debug.jks
+# IDE
+.idea/
+.gradle/
+local.properties
+*.iml
+# python
+__pycache__/
