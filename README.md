@@ -1,8 +1,8 @@
-# zidoo-hdmi-keypad
+# lgtv-hdmi-keypad
 
-[![build](https://github.com/ModerRAS/zidoo-hdmi-keypad/actions/workflows/build.yml/badge.svg)](https://github.com/ModerRAS/zidoo-hdmi-keypad/actions/workflows/build.yml)
+[![build](https://github.com/ModerRAS/lgtv-hdmi-keypad/actions/workflows/build.yml/badge.svg)](https://github.com/ModerRAS/lgtv-hdmi-keypad/actions/workflows/build.yml)
 
-> 芝杜（Zidoo）电视盒上的一个小应用：按遥控器 **1 / 2 / 3 / 4**，把 LG 电视切到 **HDMI 1 / 2 / 3 / 4**。
+> 跑在 Android TV 盒子上的小应用：按遥控器 **1 / 2 / 3 / 4**，把 **LG（webOS）电视**切到 **HDMI 1 / 2 / 3 / 4**。
 
 ![icon](docs/icon.png)
 
@@ -10,6 +10,14 @@
 
 盒子占着电视的一个 HDMI 口。想切到别的输入（比如 PC、游戏机），本来得去摸电视遥控器。
 这个 App 让盒子直接对电视发指令——**按数字键就切**，不用起身找遥控器。
+
+## 兼容性
+
+| | |
+| --- | --- |
+| 电视 | LG webOS 2.0 及以上（本项目在 **webOS 25 / OLED G5** 上验证） |
+| 运行环境 | 任意 Android 5.0+ 的电视盒子 / Android TV，只要遥控器能发出数字键 1–4 的按键事件 |
+| 验证组合 | 芝杜 Z9X 8K（Android 11）+ LG OLED77G5PCA —— **只是测试环境，App 与盒子品牌无关** |
 
 ## 它怎么工作
 
