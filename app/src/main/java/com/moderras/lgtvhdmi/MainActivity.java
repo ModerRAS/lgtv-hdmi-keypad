@@ -46,7 +46,8 @@ public class MainActivity extends Activity {
         applyIntent(getIntent());
         buildUi();
         refreshHeader();
-        probeCurrent();
+        // 注意：这里故意不连电视。启动就连会先弹一次授权，
+        // 没人点就废掉；等用户第一次按键再连，整个会话只弹一次。
         if (prefs.getString("ip", "").isEmpty()) {
             new Thread(() -> {
                 try {
@@ -144,7 +145,7 @@ public class MainActivity extends Activity {
         big.setPadding(0, dp(10), 0, dp(10));
 
         status = new TextView(this);
-        status.setText("按 1 / 2 / 3 / 4 切换 HDMI");
+        status.setText("按 1 / 2 / 3 / 4 切换 HDMI（首次要在电视上点一次确认）");
         status.setTextColor(Color.parseColor("#b7c0cf"));
         status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26);
         status.setGravity(Gravity.CENTER);
