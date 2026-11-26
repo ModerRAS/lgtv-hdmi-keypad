@@ -22,13 +22,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # 用 runner 自带的 Android SDK：官方 setup-android action 会去装已经下架的
+      # 'tools' 包，直接 sdkmanager 装需要的两个即可。
       - name: Install platform + build-tools
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDKM=$(ls -1 "$ANDROID_SDK_ROOT"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -1)
+          if [ -z "$SDKM" ]; then SDKM=sdkmanager; fi
+          echo "sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0"
+          echo "build-tools: $(ls -1 "$ANDROID_SDK_ROOT"/build-tools)"
 
       - name: Build APK
         run: pwsh -NoProfile -File tools/build-apk.ps1 -Sdk "$ANDROID_SDK_ROOT"
